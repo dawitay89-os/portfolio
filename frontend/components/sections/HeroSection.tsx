@@ -77,9 +77,6 @@ export default function HeroSection() {
       <div className="absolute inset-0 pointer-events-none opacity-25"
         style={{backgroundImage:"radial-gradient(rgba(0,201,122,0.3) 1px,transparent 1px)",backgroundSize:"30px 30px"}}/>
 
-      {/* Green circle bg element */}
-      <div className="absolute right-[8%] top-[8%] w-[380px] h-[380px] rounded-full bg-[#003d20]/60 border border-[#00c97a]/10 pointer-events-none" />
-      <div className="absolute right-[10%] top-[10%] w-[340px] h-[340px] rounded-full bg-gradient-to-br from-[#004d2a] to-[#002d16] pointer-events-none" />
 
       {/* Hero content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-0">
@@ -192,3 +189,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
