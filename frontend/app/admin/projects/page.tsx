@@ -1,0 +1,1 @@
+"use client"; import {useState} from "react"; export default function ProjectsPage() { return <div className="text-white"><h1 className="text-2xl font-black mb-6">Projects</h1><div className="glass rounded-2xl p-8 border border-white/5 text-center text-[#8b949e]">Projects management — connect backend to load your projects.</div></div>; }

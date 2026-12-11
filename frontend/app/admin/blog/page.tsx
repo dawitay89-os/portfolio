@@ -1,0 +1,1 @@
+"use client"; export default function BlogPage() { return <div className="text-white"><h1 className="text-2xl font-black mb-6">Blog</h1><div className="glass rounded-2xl p-8 border border-white/5 text-center text-[#8b949e]">Blog management panel.</div></div>; }
