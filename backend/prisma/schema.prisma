@@ -1,0 +1,333 @@
+// Prisma schema for Portfolio
+// Database: PostgreSQL
+// ORM: Prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// ADMIN USERS
+// ─────────────────────────────────────────────
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(ADMIN)
+  avatar       String?
+  isActive     Boolean  @default(true)
+  lastLogin    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  activityLogs ActivityLog[]
+
+  @@map("admin_users")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+}
+
+// ─────────────────────────────────────────────
+// PROFILE
+// ─────────────────────────────────────────────
+model Profile {
+  id              String   @id @default(cuid())
+  fullName        String
+  title           String
+  tagline         String?
+  bio             String   @db.Text
+  email           String
+  phone           String?
+  whatsapp        String?
+  telegram        String?
+  location        String?
+  profileImage    String?
+  profileImageId  String?
+  yearsExperience Int?     @default(0)
+  availableForWork Boolean @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+// ─────────────────────────────────────────────
+// SOCIAL LINKS
+// ─────────────────────────────────────────────
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String   // github, linkedin, telegram, facebook, instagram, youtube, twitter, website
+  url       String
+  label     String?
+  icon      String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("social_links")
+}
+
+// ─────────────────────────────────────────────
+// SKILL CATEGORIES
+// ─────────────────────────────────────────────
+model SkillCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  skills Skill[]
+
+  @@map("skill_categories")
+}
+
+// ─────────────────────────────────────────────
+// SKILLS
+// ─────────────────────────────────────────────
+model Skill {
+  id          String        @id @default(cuid())
+  name        String
+  level       Int           @default(80)   // 0-100
+  icon        String?
+  color       String?
+  categoryId  String
+  sortOrder   Int           @default(0)
+  isVisible   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  category SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@map("skills")
+}
+
+// ─────────────────────────────────────────────
+// EDUCATION
+// ─────────────────────────────────────────────
+model Education {
+  id           String   @id @default(cuid())
+  institution  String
+  degree       String
+  field        String
+  startDate    DateTime
+  endDate      DateTime?
+  current      Boolean  @default(false)
+  grade        String?
+  description  String?  @db.Text
+  logo         String?
+  logoId       String?
+  location     String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("education")
+}
+
+// ─────────────────────────────────────────────
+// EXPERIENCE
+// ─────────────────────────────────────────────
+model Experience {
+  id          String   @id @default(cuid())
+  company     String
+  position    String
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean  @default(false)
+  description String   @db.Text
+  technologies String[] @default([])
+  logo        String?
+  logoId      String?
+  location    String?
+  type        String   @default("full-time") // full-time, part-time, contract, freelance
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+// ─────────────────────────────────────────────
+// CERTIFICATIONS
+// ─────────────────────────────────────────────
+model Certification {
+  id           String   @id @default(cuid())
+  name         String
+  issuer       String
+  issueDate    DateTime
+  expiryDate   DateTime?
+  credentialId String?
+  credentialUrl String?
+  image        String?
+  imageId      String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("certifications")
+}
+
+// ─────────────────────────────────────────────
+// PROJECTS
+// ─────────────────────────────────────────────
+model Project {
+  id           String        @id @default(cuid())
+  title        String
+  slug         String        @unique
+  description  String        @db.Text
+  shortDesc    String?
+  thumbnail    String?
+  thumbnailId  String?
+  technologies String[]      @default([])
+  category     String?
+  status       ProjectStatus @default(COMPLETED)
+  githubUrl    String?
+  liveUrl      String?
+  featured     Boolean       @default(false)
+  published    Boolean       @default(true)
+  startDate    DateTime?
+  endDate      DateTime?
+  sortOrder    Int           @default(0)
+  views        Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  images ProjectImage[]
+
+  @@map("projects")
+}
+
+enum ProjectStatus {
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+  DRAFT
+}
+
+// ─────────────────────────────────────────────
+// PROJECT IMAGES
+// ─────────────────────────────────────────────
+model ProjectImage {
+  id        String   @id @default(cuid())
+  projectId String
+  url       String
+  publicId  String?
+  alt       String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("project_images")
+}
+
+// ─────────────────────────────────────────────
+// RESUME / CV
+// ─────────────────────────────────────────────
+model Resume {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  publicId  String?
+  size      Int?
+  isActive  Boolean  @default(true)
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("resumes")
+}
+
+// ─────────────────────────────────────────────
+// CONTACT MESSAGES
+// ─────────────────────────────────────────────
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String        @db.Text
+  phone     String?
+  status    MessageStatus @default(UNREAD)
+  ipAddress String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@map("contact_messages")
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+// ─────────────────────────────────────────────
+// BLOG POSTS
+// ─────────────────────────────────────────────
+model BlogPost {
+  id          String     @id @default(cuid())
+  title       String
+  slug        String     @unique
+  excerpt     String?    @db.Text
+  content     String     @db.Text
+  coverImage  String?
+  coverId     String?
+  tags        String[]   @default([])
+  category    String?
+  published   Boolean    @default(false)
+  featured    Boolean    @default(false)
+  views       Int        @default(0)
+  readTime    Int?       @default(0) // minutes
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@map("blog_posts")
+}
+
+// ─────────────────────────────────────────────
+// WEBSITE SETTINGS
+// ─────────────────────────────────────────────
+model WebsiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   @db.Text
+  type        String   @default("string") // string | json | boolean | number
+  group       String   @default("general")
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("website_settings")
+}
+
+// ─────────────────────────────────────────────
+// ACTIVITY LOGS
+// ─────────────────────────────────────────────
+model ActivityLog {
+  id          String   @id @default(cuid())
+  adminId     String
+  action      String
+  entity      String
+  entityId    String?
+  description String?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  admin AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@map("activity_logs")
+}
