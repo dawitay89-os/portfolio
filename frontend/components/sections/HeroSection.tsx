@@ -14,15 +14,15 @@ const SOCIALS = [
 
 const STATS = [
   { icon:"M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7", value:"5+",   label:"Projects Completed",  color:"#00c97a" },
-  { icon:"M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z",  value:"2+",   label:"Years Experience",    color:"#00c97a" },
+  { icon:"M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z", value:"2+",   label:"Years Experience",    color:"#00c97a" },
   { icon:"M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", value:"100%", label:"Client Satisfaction",  color:"#00c97a" },
   { icon:"M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z", value:"3+",   label:"Awards & Recognition", color:"#f59e0b" },
 ];
 
 export default function HeroSection() {
-  const [roleIdx,   setRoleIdx]   = useState(0);
+  const [roleIdx, setRoleIdx]     = useState(0);
   const [displayed, setDisplayed] = useState("");
-  const [typing,    setTyping]    = useState(true);
+  const [typing, setTyping]       = useState(true);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -48,129 +48,134 @@ export default function HeroSection() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d"); if (!ctx) return;
     let id: number;
-    type P = {x:number;y:number;vx:number;vy:number;s:number;o:number};
-    const pts:P[] = Array.from({length:45},()=>({
-      x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight,
+    type P = { x:number; y:number; vx:number; vy:number; s:number; o:number };
+    const pts: P[] = Array.from({length:45}, () => ({
+      x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight,
       vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
-      s:Math.random()*1.5+.4, o:Math.random()*.15+.04
+      s:Math.random()*1.5+.4, o:Math.random()*.12+.03
     }));
-    const r=()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;};
-    r(); window.addEventListener("resize",r);
-    const draw=()=>{
+    const r = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+    r(); window.addEventListener("resize", r);
+    const draw = () => {
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
+      pts.forEach(p => {
+        p.x+=p.vx; p.y+=p.vy;
         if(p.x<0||p.x>canvas.width)p.vx*=-1;
         if(p.y<0||p.y>canvas.height)p.vy*=-1;
-        ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
-        ctx.fillStyle=`rgba(0,201,122,${p.o})`;ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
+        ctx.fillStyle=`rgba(0,201,122,${p.o})`; ctx.fill();
       });
-      id=requestAnimationFrame(draw);
+      id = requestAnimationFrame(draw);
     };
-    draw(); return()=>{cancelAnimationFrame(id);window.removeEventListener("resize",r);};
-  },[]);
+    draw();
+    return () => { cancelAnimationFrame(id); window.removeEventListener("resize", r); };
+  }, []);
 
   return (
-    <section id="home" className="relative overflow-hidden bg-[#071330]">
+    <section id="home" className="relative overflow-hidden bg-[#071330] flex flex-col">
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
 
       {/* Dot grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-25"
-        style={{backgroundImage:"radial-gradient(rgba(0,201,122,0.3) 1px,transparent 1px)",backgroundSize:"30px 30px"}}/>
+      <div className="absolute inset-0 pointer-events-none opacity-20"
+        style={{backgroundImage:"radial-gradient(rgba(0,201,122,0.25) 1px,transparent 1px)",backgroundSize:"30px 30px"}}/>
 
+      {/* Hero — left text + right full-bleed photo */}
+      <div className="relative z-10 flex-1 flex flex-col lg:flex-row min-h-[90vh] lg:min-h-[85vh]">
 
-      {/* Hero content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-0">
-        <div className="flex flex-col lg:flex-row items-center gap-8">
+        {/* LEFT TEXT — takes ~52% width */}
+        <div className="flex-1 flex flex-col justify-center px-6 lg:px-14 pt-24 pb-10 lg:max-w-[52%]">
 
-          {/* LEFT */}
-          <div className="flex-1 lg:max-w-[55%] order-2 lg:order-1 pb-10">
-            <motion.span
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#00c97a]/10 border border-[#00c97a]/25 text-[#00c97a] mb-5"
-              initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.5}}>
-              👋 Welcome to my Portfolio
-            </motion.span>
+          <motion.span
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#00c97a]/10 border border-[#00c97a]/25 text-[#00c97a] mb-5 w-fit"
+            initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.5}}>
+            👋 Welcome to my Portfolio
+          </motion.span>
 
-            <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.6,delay:.1}}>
-              <p className="text-white text-xl md:text-2xl font-semibold mb-1 leading-tight">Hello, I&apos;m</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#00c97a] mb-3 leading-tight" style={{fontFamily:"Poppins, Inter, sans-serif"}}>
-                Dawit Aychluhim
-              </h1>
-            </motion.div>
+          <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.6,delay:.1}}>
+            <p className="text-white text-xl md:text-2xl font-semibold mb-1 leading-tight">Hello, I&apos;m</p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#00c97a] mb-3 leading-tight">
+              Dawit Aychluhim
+            </h1>
+            <p className="text-white text-lg md:text-xl font-bold mb-4">Full Stack Developer</p>
+          </motion.div>
 
-            <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.3}}
-              className="text-lg md:text-xl font-bold text-white mb-4 h-8 flex items-center gap-1">
-              {displayed}
-              <span className="inline-block w-0.5 h-5 bg-[#00c97a] animate-pulse ml-0.5"/>
-            </motion.div>
+          <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.35}}
+            className="text-[#94a3b8] text-sm md:text-base max-w-md mb-8 leading-relaxed">
+            I build modern, scalable and user-friendly web applications<br className="hidden md:block"/>
+            with a passion for technology and innovation.
+          </motion.p>
 
-            <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.4}}
-              className="text-[#94a3b8] text-sm md:text-base max-w-md mb-8 leading-relaxed">
-              I build modern, scalable and user-friendly web applications<br/>
-              with a passion for technology and innovation.
-            </motion.p>
+          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.5}}
+            className="flex flex-wrap gap-3 mb-8">
+            <a href="#featured"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold bg-[#00c97a] hover:bg-[#00a860] text-white transition-all shadow-lg shadow-[#00c97a]/30 hover:-translate-y-0.5 text-sm">
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              View My Projects
+            </a>
+            <a href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold border border-white/20 text-white hover:bg-white/8 hover:border-white/35 transition-all hover:-translate-y-0.5 text-sm">
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              Contact Me
+            </a>
+          </motion.div>
 
-            <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.5}}
-              className="flex flex-wrap gap-3 mb-8">
-              <a href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold bg-[#00c97a] hover:bg-[#00a860] text-white transition-all shadow-lg shadow-[#00c97a]/30 hover:-translate-y-0.5 text-sm">
-                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+          {/* Social icons */}
+          <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}
+            className="flex items-center gap-3">
+            {SOCIALS.map(s => (
+              <a key={s.label} href={s.href}
+                target={s.href.startsWith("http")?"_blank":undefined}
+                rel="noopener noreferrer" title={s.label}
+                className="w-10 h-10 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-[#64748b] hover:border-[#00c97a]/60 hover:bg-[#00c97a]/10 hover:text-[#00c97a] transition-all">
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill={s.fill?"currentColor":"none"} stroke={s.fill?"none":"currentColor"} strokeWidth="2">
+                  <path d={s.path}/>
                 </svg>
-                View My Projects
               </a>
-              <a href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold border border-white/25 text-white hover:bg-white/8 hover:border-white/40 transition-all hover:-translate-y-0.5 text-sm">
-                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-                Contact Me
-              </a>
-            </motion.div>
+            ))}
+          </motion.div>
+        </div>
 
-            {/* Social */}
-            <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}
-              className="flex items-center gap-3">
-              {SOCIALS.map(s=>(
-                <a key={s.label} href={s.href}
-                  target={s.href.startsWith("http")?"_blank":undefined}
-                  rel="noopener noreferrer" title={s.label}
-                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-[#64748b] hover:border-[#00c97a]/60 hover:bg-[#00c97a]/10 hover:text-[#00c97a] transition-all">
-                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill={s.fill?"currentColor":"none"} stroke={s.fill?"none":"currentColor"} strokeWidth="2">
-                    <path d={s.path}/>
-                  </svg>
-                </a>
-              ))}
-            </motion.div>
+        {/* RIGHT — full-height photo, no border/frame */}
+        <motion.div
+          className="hidden lg:block relative lg:flex-1 self-stretch"
+          initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.8,delay:.2}}>
+
+          {/* Turning Ideas into Reality — top right */}
+          <div className="absolute top-28 right-10 z-20 text-right">
+            <p className="text-[#64748b] text-sm italic leading-tight">Turning Ideas</p>
+            <p className="text-white text-2xl italic font-bold leading-tight">
+              into <span className="text-[#00c97a] underline decoration-wavy">Reality</span>
+            </p>
           </div>
 
-          {/* RIGHT — Photo */}
-          <motion.div className="flex-shrink-0 order-1 lg:order-2 self-end"
-            initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} transition={{duration:.7,delay:.2}}>
-            {/* "Turning Ideas into Reality" */}
-            <div className="text-right mb-4 hidden lg:block">
-              <p className="text-[#64748b] text-sm italic leading-tight">Turning Ideas</p>
-              <p className="text-white text-xl italic font-semibold">into <em className="text-[#00c97a] not-italic font-black underline decoration-wavy">Reality</em></p>
-            </div>
-            <div className="relative w-72 h-80 md:w-[300px] md:h-[360px] lg:w-[320px] lg:h-[400px]">
-              <div className="absolute inset-x-4 -inset-y-2 rounded-3xl bg-[#00c97a]/10 blur-2xl" />
-              <div className="relative w-full h-full overflow-hidden">
-                <Image
-                  src="/images/profile/dawit.png"
-                  alt="Dawit Aychluhim"
-                  fill className="object-cover object-top" priority
-                />
-              </div>
-            </div>
-          </motion.div>
+          {/* Photo fills the entire right column */}
+          <div className="absolute inset-0">
+            <Image
+              src="/images/profile/dawit.png"
+              alt="Dawit Aychluhim — Full Stack Developer"
+              fill
+              className="object-cover object-top"
+              priority
+            />
+            {/* Left fade so photo blends into the dark bg */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071330] via-[#071330]/30 to-transparent"/>
+          </div>
+        </motion.div>
+
+        {/* Mobile photo */}
+        <div className="lg:hidden flex justify-center px-6 pb-6">
+          <div className="relative w-56 h-64 rounded-2xl overflow-hidden">
+            <Image src="/images/profile/dawit.png" alt="Dawit Aychluhim" fill className="object-cover object-top" priority/>
+          </div>
         </div>
       </div>
 
       {/* Stats bar */}
       <motion.div
         initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.9}}
-        className="relative z-10 mt-6 bg-[#0d1f4a]/90 border-t border-white/5 backdrop-blur-sm">
+        className="relative z-10 bg-[#0d2050]/90 border-t border-white/5 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4">
-          {STATS.map((s,i)=>(
+          {STATS.map((s,i) => (
             <div key={i} className={`flex items-center gap-4 py-2 ${i<3?"border-r border-white/8":""} px-5`}>
               <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{backgroundColor:`${s.color}18`}}>
@@ -189,4 +194,3 @@ export default function HeroSection() {
     </section>
   );
 }
-
