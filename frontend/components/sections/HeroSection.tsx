@@ -33,6 +33,12 @@ const SOCIALS = [
   },
 ];
 
+const STATS = [
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>`, value: "5+",   label: "Projects" },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>`,  value: "2+",   label: "Years Experience" },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>`, value: "100%", label: "Client Satisfaction" },
+];
+
 export default function HeroSection() {
   const [roleIdx,   setRoleIdx]   = useState(0);
   const [displayed, setDisplayed] = useState("");
@@ -46,7 +52,7 @@ export default function HeroSection() {
         const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 60);
         return () => clearTimeout(t);
       } else {
-        const t = setTimeout(() => setTyping(false), 2000);
+        const t = setTimeout(() => setTyping(false), 2200);
         return () => clearTimeout(t);
       }
     } else {
@@ -70,10 +76,10 @@ export default function HeroSection() {
     const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
     resize();
     window.addEventListener("resize", resize);
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 60; i++) {
       particles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight,
-        vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4,
-        size: Math.random()*2+0.5, opacity: Math.random()*0.4+0.1 });
+        vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3,
+        size: Math.random()*1.5+0.5, opacity: Math.random()*0.3+0.08 });
     }
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -82,19 +88,8 @@ export default function HeroSection() {
         if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(79,124,255,${p.opacity})`; ctx.fill();
+        ctx.fillStyle = `rgba(100,160,255,${p.opacity})`; ctx.fill();
       });
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i+1; j < particles.length; j++) {
-          const dx = particles[i].x-particles[j].x, dy = particles[i].y-particles[j].y;
-          const dist = Math.sqrt(dx*dx+dy*dy);
-          if (dist < 100) {
-            ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(79,124,255,${0.07*(1-dist/100)})`; ctx.lineWidth = 0.5; ctx.stroke();
-          }
-        }
-      }
       animId = requestAnimationFrame(draw);
     };
     draw();
@@ -102,113 +97,117 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#0a1628] via-[#0d1f3c] to-[#0a1628]">
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#4f7cff]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-[#8b5cf6]/10 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-14 pt-16">
+      {/* Blue accent blob behind image */}
+      <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#1a3a6e]/40 to-transparent pointer-events-none" />
+      <div className="absolute right-20 top-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-[#2563eb]/20 blur-3xl pointer-events-none" />
 
-        {/* Text */}
-        <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
-          <motion.div initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.5 }}>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#4f7cff]/10 border border-[#4f7cff]/25 text-[#4f7cff] mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#2ecc71] animate-pulse" />
-              Available for work
-            </span>
-          </motion.div>
+      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full pt-16 pb-10">
+        <div className="flex flex-col lg:flex-row items-center gap-10">
 
-          <motion.h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-4 leading-tight"
-            initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6, delay:0.1 }}>
-            Hi, I&apos;m{" "}<span className="gradient-text">Dawit</span>
-          </motion.h1>
+          {/* ── LEFT: Text ── */}
+          <div className="flex-1 text-left order-2 lg:order-1">
+            <motion.p
+              className="text-[#60a5fa] font-semibold text-sm mb-3 tracking-wide"
+              initial={{ opacity:0, y:15 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.5 }}>
+              Hello, I&apos;m
+            </motion.p>
 
-          <motion.div className="text-xl md:text-2xl font-semibold mb-6 h-9 flex items-center justify-center lg:justify-start gap-1"
-            initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.3 }}>
-            <span className="text-[#c9d1d9]">{displayed}</span>
-            <span className="inline-block w-0.5 h-6 bg-[#4f7cff] animate-pulse" />
-          </motion.div>
+            <motion.h1
+              className="text-5xl md:text-6xl font-black mb-3 leading-tight"
+              initial={{ opacity:0, y:25 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6, delay:0.1 }}>
+              <span className="text-white">Dawit </span>
+              <span className="text-[#60a5fa]">Aychluhim</span>
+            </motion.h1>
 
-          <motion.p className="text-base text-[#8b949e] max-w-xl mb-10 leading-relaxed"
-            initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.4 }}>
-            I build full-stack web applications with modern technologies — from interactive 3D frontends
-            to scalable NestJS backends and PostgreSQL databases. Based in Ethiopia, working worldwide.
-          </motion.p>
+            <motion.div
+              className="text-xl md:text-2xl font-bold text-white mb-5 h-9 flex items-center gap-1"
+              initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.3 }}>
+              {displayed}
+              <span className="inline-block w-0.5 h-6 bg-[#60a5fa] animate-pulse ml-0.5" />
+            </motion.div>
 
-          <motion.div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-10"
-            initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.5 }}>
-            <a href="#projects"
-              className="px-7 py-3 rounded-xl font-semibold bg-[#4f7cff] hover:bg-[#6b93ff] text-white transition-all shadow-lg shadow-[#4f7cff]/25 hover:-translate-y-0.5 text-sm">
-              View Projects
-            </a>
-            <a href="#contact"
-              className="px-7 py-3 rounded-xl font-semibold border border-white/10 text-white hover:bg-white/5 hover:border-white/20 transition-all hover:-translate-y-0.5 text-sm">
-              Contact Me
-            </a>
-            <a href="/cv/Dawit_Aychluhim_CV.pdf" download
-              className="px-7 py-3 rounded-xl font-semibold border border-[#4f7cff]/30 text-[#4f7cff] hover:bg-[#4f7cff]/10 transition-all hover:-translate-y-0.5 text-sm">
-              Download CV
-            </a>
-          </motion.div>
+            <motion.p
+              className="text-[#94a3b8] text-base max-w-md mb-8 leading-relaxed"
+              initial={{ opacity:0, y:15 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.4 }}>
+              I build modern, scalable and user-friendly web applications.
+            </motion.p>
 
-          {/* Social icons */}
-          <motion.div className="flex items-center justify-center lg:justify-start gap-3"
-            initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.7 }}>
-            {SOCIALS.map(s => (
-              <a key={s.label} href={s.href}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                title={s.label}
-                className="flex flex-col items-center gap-1.5 group">
-                <span className="w-11 h-11 rounded-xl border border-white/10 bg-white/3 flex items-center justify-center text-[#8b949e] group-hover:border-[#4f7cff]/50 group-hover:bg-[#4f7cff]/8 group-hover:text-[#4f7cff] transition-all [&>svg]:w-5 [&>svg]:h-5"
-                  dangerouslySetInnerHTML={{ __html: s.svg }} />
-                <span className="text-[11px] text-[#8b949e] group-hover:text-[#4f7cff] transition-colors">{s.label}</span>
+            {/* CTA buttons */}
+            <motion.div
+              className="flex flex-wrap gap-3 mb-10"
+              initial={{ opacity:0, y:15 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.5 }}>
+              <a href="#projects"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition-all shadow-lg shadow-[#2563eb]/30 hover:-translate-y-0.5 text-sm">
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M15 10l-4 4l-4-4"/>
+                  <path d="M15 6l-4 4l-4-4"/>
+                </svg>
+                View My Projects
               </a>
-            ))}
+              <a href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border border-white/20 text-white hover:bg-white/8 hover:border-white/30 transition-all hover:-translate-y-0.5 text-sm">
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                Contact Me
+              </a>
+            </motion.div>
+
+            {/* Stats row */}
+            <motion.div
+              className="flex flex-wrap gap-6"
+              initial={{ opacity:0, y:15 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.65 }}>
+              {STATS.map((s, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#2563eb]/20 border border-[#2563eb]/30 flex items-center justify-center text-[#60a5fa] flex-shrink-0 [&>svg]:w-5 [&>svg]:h-5"
+                    dangerouslySetInnerHTML={{ __html: s.icon }} />
+                  <div>
+                    <div className="text-xl font-black text-white leading-none">{s.value}</div>
+                    <div className="text-xs text-[#64748b] mt-0.5">{s.label}</div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* ── RIGHT: Profile image ── */}
+          <motion.div
+            className="flex-shrink-0 order-1 lg:order-2"
+            initial={{ opacity:0, x:40 }} animate={{ opacity:1, x:0 }} transition={{ duration:0.7, delay:0.2 }}>
+            <div className="relative w-64 h-72 md:w-80 md:h-96">
+              {/* Glow */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#2563eb]/30 to-[#1e40af]/20 blur-2xl" />
+              {/* Image */}
+              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#2563eb]/30 shadow-2xl shadow-[#2563eb]/20">
+                <Image
+                  src="/images/profile/dawit.png"
+                  alt="Dawit Aychluhim — Full Stack Developer"
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+            </div>
           </motion.div>
         </div>
 
-        {/* Profile image */}
-        <motion.div className="flex-shrink-0 order-1 lg:order-2"
-          initial={{ opacity:0, scale:0.85 }}
-          animate={{ opacity:1, scale:1 }}
-          transition={{ duration:0.7, delay:0.15 }}>
-          <motion.div
-            animate={{ y:[0,-14,0] }}
-            transition={{ repeat:Infinity, duration:5, ease:"easeInOut" }}
-            className="relative w-60 h-60 md:w-72 md:h-72 lg:w-80 lg:h-80">
-
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#4f7cff] to-[#8b5cf6] opacity-25 blur-2xl" />
-
-            <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/10 shadow-2xl shadow-[#4f7cff]/20">
-              <Image
-                src="/images/profile/dawit.png"
-                alt="Dawit Aychluhim — Full Stack Developer"
-                fill
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-
-            <motion.div animate={{ rotate:[0,5,-5,0] }} transition={{ repeat:Infinity, duration:4 }}
-              className="absolute -top-2 -right-4 bg-[#4f7cff] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-[#4f7cff]/40">
-              React ⚛
-            </motion.div>
-            <motion.div animate={{ rotate:[0,-5,5,0] }} transition={{ repeat:Infinity, duration:4.5, delay:0.5 }}
-              className="absolute -bottom-2 -left-4 glass border border-white/15 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-              🦁 NestJS
-            </motion.div>
-          </motion.div>
+        {/* Social icons — bottom left */}
+        <motion.div
+          className="flex items-center gap-3 mt-10"
+          initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.8 }}>
+          {SOCIALS.map(s => (
+            <a key={s.label} href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              title={s.label}
+              className="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-[#64748b] hover:border-[#2563eb]/50 hover:bg-[#2563eb]/10 hover:text-[#60a5fa] transition-all [&>svg]:w-4 [&>svg]:h-4"
+              dangerouslySetInnerHTML={{ __html: s.svg }} />
+          ))}
         </motion.div>
       </div>
-
-      <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#8b949e]"
-        animate={{ y:[0,8,0] }} transition={{ repeat:Infinity, duration:2 }}>
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path d="M19 9l-7 7-7-7"/>
-        </svg>
-      </motion.div>
     </section>
   );
 }

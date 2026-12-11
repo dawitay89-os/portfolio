@@ -3,31 +3,22 @@ import { motion } from "framer-motion";
 
 const EXPERIENCE = [
   {
-    company:    "Freelance",
-    role:       "Full Stack Developer",
-    period:     "2022 — Present",
-    type:       "Freelance",
-    desc:       "Building full-stack web applications for clients using React, Next.js, NestJS and PostgreSQL. Delivering responsive, performant and accessible UIs.",
-    techs:      ["React","Next.js","NestJS","PostgreSQL","Tailwind"],
-    current:    true,
-  },
-  {
-    company:    "Open Source",
-    role:       "Frontend Developer",
-    period:     "2021 — 2022",
-    type:       "Volunteer",
-    desc:       "Contributed to open source React projects. Improved UI components, wrote documentation and fixed accessibility issues.",
-    techs:      ["React","TypeScript","CSS"],
-    current:    false,
+    company: "Freelance",
+    role:    "Full Stack Developer",
+    period:  "2022 — Present",
+    type:    "Freelance",
+    desc:    "Building full-stack web applications for clients using React, Next.js, NestJS and PostgreSQL. Delivering responsive, performant and accessible UIs.",
+    techs:   ["React", "Next.js", "NestJS", "PostgreSQL", "Tailwind"],
+    current: true,
   },
 ];
 
 const EDUCATION = [
   {
-    school:   "University",
-    degree:   "B.Sc. Computer Science",
-    period:   "2019 — 2023",
-    desc:     "Focused on software engineering, algorithms, data structures, and web development.",
+    school: "University",
+    degree: "B.Sc. Computer Science",
+    period: "2019 — 2023",
+    desc:   "Focused on software engineering, algorithms, data structures, and web development.",
   },
 ];
 
@@ -48,7 +39,7 @@ export default function ExperienceSection() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Experience */}
+          {/* Work Experience */}
           <div>
             <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
               <span className="text-[#4f7cff]">💼</span> Work Experience
@@ -63,13 +54,16 @@ export default function ExperienceSection() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <div className={`absolute -left-[21px] top-1 w-3 h-3 rounded-full border-2 ${
-                    e.current ? "bg-[#4f7cff] border-[#4f7cff]" : "bg-[#2d3748] border-[#4f7cff]"
-                  }`} />
+                  <div className="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-[#4f7cff] border-2 border-[#4f7cff]" />
                   <div className="glass rounded-xl p-4 border border-white/5">
                     <div className="flex items-start justify-between mb-1">
                       <span className="font-bold text-white">{e.role}</span>
-                      {e.current && <span className="text-xs bg-[#4f7cff]/20 text-[#4f7cff] px-2 py-0.5 rounded-full">Current</span>}
+                      {e.current && (
+                        <span className="text-xs bg-[#4f7cff]/20 text-[#4f7cff] px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#4f7cff] animate-pulse" />
+                          Current
+                        </span>
+                      )}
                     </div>
                     <div className="text-sm text-[#4f7cff] mb-1">{e.company}</div>
                     <div className="text-xs text-[#8b949e] mb-3">{e.period} · {e.type}</div>

@@ -1,11 +1,8 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
 
 export default function AboutSection() {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <section id="about" className="section bg-[#0d1117]">
       <div className="max-w-6xl mx-auto px-6">
@@ -23,7 +20,7 @@ export default function AboutSection() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Avatar */}
+          {/* Image */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -31,36 +28,21 @@ export default function AboutSection() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="relative w-72 h-72 mx-auto">
+            <div className="relative w-72 h-80 mx-auto">
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#4f7cff] to-[#8b5cf6] opacity-20 blur-xl" />
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 glass">
-                {!imgError ? (
-                  <Image
-                    src="/images/profile/avatar.jpg"
-                    alt="Dawit Aychluhim — Profile Photo"
-                    fill
-                    className="object-cover"
-                    onError={() => setImgError(true)}
-                    priority
-                  />
-                ) : (
-                  /* Fallback when no avatar.jpg yet */
-                  <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1c2230] to-[#0d1117]">
-                    <Image
-                      src="/images/profile/avatar.svg"
-                      alt="Profile placeholder"
-                      width={288}
-                      height={288}
-                      className="rounded-2xl"
-                    />
-                  </div>
-                )}
+              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4f7cff]/15">
+                <Image
+                  src="/images/profile/dawit.png"
+                  alt="Dawit Aychluhim"
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
               </div>
-              <div className="absolute -top-4 -right-4 bg-[#4f7cff] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-[#4f7cff]/30">
-                Available ✓
-              </div>
-              <div className="absolute -bottom-4 -left-4 glass border border-white/10 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg">
-                5+ years exp.
+              {/* Available badge only */}
+              <div className="absolute -top-3 -right-3 bg-[#4f7cff] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-[#4f7cff]/30 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                Available
               </div>
             </div>
           </motion.div>
@@ -72,7 +54,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h3 className="text-2xl font-bold mb-4">Full Stack Developer & 3D Web Enthusiast</h3>
+            <h3 className="text-2xl font-bold mb-4">Full Stack Developer</h3>
             <p className="text-[#8b949e] leading-relaxed mb-4">
               I&apos;m a passionate full-stack developer based in Ethiopia with a deep love for building
               modern, scalable web applications. I specialize in React/Next.js frontends and NestJS
@@ -86,8 +68,8 @@ export default function AboutSection() {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mb-6">
               {[
-                { label: "Projects",     value: "20+"  },
-                { label: "Experience",   value: "5 yrs" },
+                { label: "Projects",     value: "5+"   },
+                { label: "Satisfaction", value: "100%" },
                 { label: "Technologies", value: "15+"  },
               ].map(s => (
                 <div key={s.label} className="glass rounded-xl p-4 text-center border border-white/5">
