@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_personal-tracking" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1c2230"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <linearGradient id="ac_personal-tracking" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_personal-tracking)"/>
+  <circle cx="600" cy="280" r="200" fill="url(#ac_personal-tracking)" opacity="0.08"/>
+  <text x="600" y="310" font-family="Arial" font-size="120" text-anchor="middle">📊</text>
+  <text x="600" y="420" font-family="Arial" font-size="28" font-weight="bold" fill="white" text-anchor="middle">Personal Tracking</text>
+  <text x="600" y="460" font-family="Arial" font-size="16" fill="#8b949e" text-anchor="middle">Replace with actual screenshot</text>
+  <rect x="8" y="8" width="1184" height="614" rx="12" fill="none" stroke="url(#ac_personal-tracking)" stroke-width="2" stroke-dasharray="10,6" opacity="0.25"/>
+</svg>
