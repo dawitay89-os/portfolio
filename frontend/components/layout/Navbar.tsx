@@ -5,7 +5,6 @@ import Link from "next/link";
 const links = [
   { href: "#home",        label: "Home" },
   { href: "#about",       label: "About" },
-  { href: "#skills",      label: "Skills" },
   { href: "#projects",    label: "Projects" },
   { href: "#experience",  label: "Experience" },
   { href: "#blog",        label: "Blog" },
@@ -94,3 +93,4 @@ export default function Navbar() {
     </header>
   );
 }
+
