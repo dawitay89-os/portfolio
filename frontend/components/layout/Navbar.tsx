@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const links = [
   { href:"#home",       label:"Home"       },
@@ -38,11 +39,21 @@ export default function Navbar() {
     }`}>
       <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 
-        {/* Logo */}
-        <Link href="#home" className="flex items-center gap-1.5 font-bold text-base">
-          <span className="text-[#00c97a] font-black text-xl leading-none">&lt;/&gt;</span>
-          <span className="text-[#0a1f4e]">Dawit</span>
-          <span className="text-[#00c97a]">Portfolio</span>
+        {/* Logo — uses LOGO.webp */}
+        <Link href="#home" className="flex items-center gap-2">
+          <div className="relative w-9 h-9 flex-shrink-0">
+            <Image
+              src="/images/LOGO.webp"
+              alt="Dawit Portfolio Logo"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+          <div className="flex items-center gap-1 font-bold text-base">
+            <span className="text-[#0a1f4e]">Dawit</span>
+            <span className="text-[#00c97a]">Portfolio</span>
+          </div>
         </Link>
 
         {/* Desktop nav */}
@@ -90,6 +101,7 @@ export default function Navbar() {
         </button>
       </nav>
 
+      {/* Mobile menu */}
       {menuOpen && (
         <div className="lg:hidden bg-white border-t border-gray-100 px-6 py-4 shadow-lg">
           {links.map(l => (

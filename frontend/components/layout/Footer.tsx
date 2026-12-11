@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Footer() {
   const year = new Date().getFullYear();
   const navLinks = ["Home","About","Skills","Projects","Experience","Services","Contact"];
@@ -10,27 +12,28 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#071330] border-t border-white/5">
-      {/* Main footer row */}
       <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
 
         {/* Logo */}
-        <div className="flex items-center gap-1.5 font-bold text-base">
-          <span className="text-[#00c97a] font-black text-xl">&lt;/&gt;</span>
-          <span className="text-white">Dawit</span>
-          <span className="text-[#00c97a]">Portfolio</span>
+        <div className="flex items-center gap-2">
+          <div className="relative w-9 h-9 flex-shrink-0">
+            <Image src="/images/LOGO.webp" alt="Dawit Portfolio Logo" fill className="object-contain" />
+          </div>
+          <div className="flex items-center gap-1 font-bold text-base">
+            <span className="text-white">Dawit</span>
+            <span className="text-[#00c97a]">Portfolio</span>
+          </div>
         </div>
 
         {/* Nav links */}
         <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((l,i) => (
+          {navLinks.map((l, i) => (
             <span key={l} className="flex items-center">
               <a href={`#${l.toLowerCase()}`}
                 className="text-[#94a3b8] text-sm hover:text-[#00c97a] transition-colors px-3">
                 {l}
               </a>
-              {i < navLinks.length - 1 && (
-                <span className="text-white/10 text-xs">|</span>
-              )}
+              {i < navLinks.length - 1 && <span className="text-white/10 text-xs">|</span>}
             </span>
           ))}
         </nav>
@@ -48,7 +51,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Copyright bar */}
       <div className="border-t border-white/5 py-3">
         <p className="text-center text-[#475569] text-xs">
           &copy; {year} Dawit Aychluhim. All rights reserved.
