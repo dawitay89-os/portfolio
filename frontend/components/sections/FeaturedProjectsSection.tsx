@@ -68,7 +68,7 @@ export default function FeaturedProjectsSection() {
                   src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`}
                   alt={p.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`${p.thumb ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-500`}
                 />
               </div>
 

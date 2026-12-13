@@ -79,7 +79,7 @@ export default function ProjectsSection() {
                 <div className="flex items-center gap-4 p-5">
                   {/* Thumbnail */}
                   <div className="relative w-20 h-16 rounded-xl overflow-hidden flex-shrink-0 hidden sm:block">
-                    <Image src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`} alt={p.title} fill className="object-cover" />
+                    <Image src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`} alt={p.title} fill className={p.thumb ? "object-contain" : "object-cover"} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
