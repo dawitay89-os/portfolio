@@ -6,6 +6,7 @@ const FEATURED = [
   {
     title: "Sheber Berenta Hospital",
     slug: "hospital-website",
+    thumb: "/images/projects/hospital-website-thumb.png",
     desc: "A modern hospital website with online patient registration and appointment system.",
     tags: ["Next.js", "NestJS", "PostgreSQL"],
     github: "https://github.com/dawitay89-os/my_fitnes_app",
@@ -55,26 +56,39 @@ export default function FeaturedProjectsSection() {
         </motion.div>
 
         {/* Vertical list */}
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
           {FEATURED.map((p, i) => (
             <motion.div key={p.slug}
-              className="flex flex-col sm:flex-row rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden group bg-white"
+              className="rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all overflow-hidden group bg-white"
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}
               whileHover={{ y: -2 }}>
 
-              {/* Image — fixed width on desktop, full width on mobile */}
-              <div className="relative w-full sm:w-72 md:w-80 flex-shrink-0 h-48 sm:h-auto bg-gradient-to-br from-[#0a1f4e] to-[#1a3a7a]">
-                <Image
-                  src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`}
-                  alt={p.title}
-                  fill
-                  className={`${p.thumb ? "object-cover" : "object-cover"} group-hover:scale-105 transition-transform duration-500`}
-                />
-              </div>
+              {/* Full-width image on top — only when there is a real screenshot */}
+              {p.thumb ? (
+                <div className="relative w-full h-56 sm:h-64 md:h-72 overflow-hidden">
+                  <Image
+                    src={p.thumb}
+                    alt={p.title}
+                    fill
+                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    sizes="(max-width: 896px) 100vw, 896px"
+                  />
+                </div>
+              ) : (
+                /* SVG placeholder stays as a small side strip for projects without a real screenshot */
+                <div className="relative w-full h-32 overflow-hidden bg-gradient-to-br from-[#0a1f4e] to-[#1a3a7a]">
+                  <Image
+                    src={`/images/projects/${p.slug}-thumb.svg`}
+                    alt={p.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
 
               {/* Content */}
-              <div className="flex flex-col justify-center p-6 flex-1">
-                <h3 className="font-bold text-[#0a1f4e] text-lg mb-2">{p.title}</h3>
+              <div className="p-6">
+                <h3 className="font-bold text-[#0a1f4e] text-lg mb-1">{p.title}</h3>
                 <p className="text-[#64748b] text-sm leading-relaxed mb-4">{p.desc}</p>
 
                 <div className="flex flex-wrap gap-1.5 mb-5">
