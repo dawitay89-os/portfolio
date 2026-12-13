@@ -140,16 +140,24 @@ export default function HeroSection() {
           className="hidden lg:block relative lg:flex-1 self-stretch"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8, delay: .2 }}>
 
+          {/* Turning Ideas into Reality — top right */}
+          <div className="absolute top-28 right-10 z-20 text-right">
+            <p className="text-[#64748b] text-sm italic leading-tight">Turning Ideas</p>
+            <p className="text-white text-2xl italic font-bold leading-tight">
+              into <span className="text-[#00c97a] underline decoration-wavy">Reality</span>
+            </p>
+          </div>
+
           {/* Photo fills the entire right column */}
           <div className="absolute inset-0">
             <Image
-              src="/images/profile/Qalnet.png"
-              alt="QalNet — Ethiopia's Digital Equb Platform"
+              src="/images/profile/dawit.png"
+              alt="Dawit Aychluhim — Full Stack Developer"
               fill
               className="object-cover object-top"
               priority
             />
-            {/* Left fade so image blends into the dark bg */}
+            {/* Left fade so photo blends into the dark bg */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#071330] via-[#071330]/30 to-transparent" />
           </div>
         </motion.div>
