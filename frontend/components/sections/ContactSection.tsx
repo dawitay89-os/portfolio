@@ -1,6 +1,88 @@
 "use client";
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useAnimationControls } from "framer-motion";
+import { useState, useEffect } from "react";
+
+const CODE_LINES = [
+  { indent: 0, tokens: [{ t: "function ", c: "#c084fc" }, { t: "buildProject", c: "#60a5fa" }, { t: "()", c: "#e2e8f0" }, { t: " {", c: "#e2e8f0" }] },
+  { indent: 1, tokens: [{ t: "const ", c: "#c084fc" }, { t: "idea", c: "#f8fafc" }, { t: " = ", c: "#e2e8f0" }, { t: '"dream big"', c: "#86efac" }] },
+  { indent: 1, tokens: [{ t: "const ", c: "#c084fc" }, { t: "stack", c: "#f8fafc" }, { t: " = [", c: "#e2e8f0" }, { t: '"React"', c: "#86efac" }, { t: ", ", c: "#e2e8f0" }, { t: '"NestJS"', c: "#86efac" }, { t: "]", c: "#e2e8f0" }] },
+  { indent: 1, tokens: [{ t: "await ", c: "#c084fc" }, { t: "code", c: "#60a5fa" }, { t: "(idea, stack)", c: "#e2e8f0" }] },
+  { indent: 1, tokens: [{ t: "return ", c: "#c084fc" }, { t: "🚀 something great", c: "#86efac" }] },
+  { indent: 0, tokens: [{ t: "}", c: "#e2e8f0" }] },
+];
+
+function BuildingAnimation() {
+  const [visibleLines, setVisibleLines] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const barControls = useAnimationControls();
+
+  useEffect(() => {
+    let line = 0;
+    const lineTimer = setInterval(() => {
+      line += 1;
+      setVisibleLines(line);
+      setProgress(Math.round((line / CODE_LINES.length) * 100));
+      if (line >= CODE_LINES.length) {
+        clearInterval(lineTimer);
+        barControls.start({ opacity: [1, 0.4, 1], transition: { repeat: Infinity, duration: 1.6 } });
+      }
+    }, 520);
+    return () => clearInterval(lineTimer);
+  }, [barControls]);
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-[#1e3a5f] shadow-xl">
+      {/* window chrome */}
+      <div className="bg-[#0d1f3c] px-4 py-3 flex items-center gap-2">
+        <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+        <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+        <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+        <span className="ml-3 text-[#4a6fa5] text-xs font-mono">project.ts</span>
+      </div>
+
+      {/* code body */}
+      <div className="bg-[#0a1628] px-5 py-5 font-mono text-sm min-h-[180px]">
+        {CODE_LINES.map((line, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -8 }}
+            animate={visibleLines > i ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.25 }}
+            className="flex items-center leading-7"
+            style={{ paddingLeft: `${line.indent * 16}px` }}
+          >
+            <span className="text-[#2d4a6e] select-none mr-4 text-xs w-4 text-right">{i + 1}</span>
+            {line.tokens.map((tok, j) => (
+              <span key={j} style={{ color: tok.c }}>{tok.t}</span>
+            ))}
+            {visibleLines === i + 1 && visibleLines < CODE_LINES.length && (
+              <motion.span
+                className="inline-block w-[2px] h-[14px] ml-0.5 bg-[#00c97a]"
+                animate={{ opacity: [1, 0] }}
+                transition={{ repeat: Infinity, duration: 0.7 }}
+              />
+            )}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* progress bar */}
+      <div className="bg-[#0d1f3c] px-5 py-3 flex items-center gap-3">
+        <div className="flex-1 h-1.5 rounded-full bg-[#1e3a5f] overflow-hidden">
+          <motion.div
+            className="h-full rounded-full bg-[#00c97a]"
+            initial={{ width: "0%" }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.4 }}
+          />
+        </div>
+        <motion.span animate={barControls} className="text-[#00c97a] text-xs font-mono font-semibold">
+          {progress}%
+        </motion.span>
+      </div>
+    </div>
+  );
+}
 
 
 export default function ContactSection() {
@@ -60,6 +142,7 @@ export default function ContactSection() {
               </p>
             </div>
 
+            <BuildingAnimation />
 
           </motion.div>
 
