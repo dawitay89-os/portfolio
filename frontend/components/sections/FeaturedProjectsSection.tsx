@@ -65,12 +65,13 @@ export default function FeaturedProjectsSection() {
 
               {/* Full-width image on top — only when there is a real screenshot */}
               {p.thumb ? (
-                <div className="relative w-full h-56 sm:h-64 md:h-72 overflow-hidden">
+                <div className="w-full overflow-hidden">
                   <Image
                     src={p.thumb}
                     alt={p.title}
-                    fill
-                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    width={1672}
+                    height={941}
+                    className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
                     sizes="(max-width: 896px) 100vw, 896px"
                   />
                 </div>
