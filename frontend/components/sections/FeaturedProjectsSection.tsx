@@ -33,9 +33,9 @@ const FEATURED = [
 export default function FeaturedProjectsSection() {
   return (
     <section id="featured" className="bg-white py-12 px-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-4xl mx-auto">
 
-        {/* Header row */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="flex items-end justify-between mb-8">
@@ -47,38 +47,37 @@ export default function FeaturedProjectsSection() {
           </div>
           <a href="#projects"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-full border-2 border-[#0a1f4e] text-[#0a1f4e] text-sm font-semibold hover:bg-[#0a1f4e] hover:text-white transition-all whitespace-nowrap">
-            View All Projects
+            View All
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </a>
         </motion.div>
 
-        {/* 3-column cards */}
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Vertical list */}
+        <div className="flex flex-col gap-5">
           {FEATURED.map((p, i) => (
             <motion.div key={p.slug}
-              className="rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden group bg-white"
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}
-              whileHover={{ y: -4 }}>
+              className="flex flex-col sm:flex-row rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden group bg-white"
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}
+              whileHover={{ y: -2 }}>
 
-              {/* Thumbnail */}
-              <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#0a1f4e] to-[#1a3a7a]">
+              {/* Image — fixed width on desktop, full width on mobile */}
+              <div className="relative w-full sm:w-72 md:w-80 flex-shrink-0 h-48 sm:h-auto bg-gradient-to-br from-[#0a1f4e] to-[#1a3a7a]">
                 <Image
                   src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`}
                   alt={p.title}
                   fill
-                  className={`${p.thumb ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-500`}
+                  className={`${p.thumb ? "object-cover" : "object-cover"} group-hover:scale-105 transition-transform duration-500`}
                 />
               </div>
 
               {/* Content */}
-              <div className="p-5">
-                <h3 className="font-bold text-[#0a1f4e] text-base mb-2">{p.title}</h3>
+              <div className="flex flex-col justify-center p-6 flex-1">
+                <h3 className="font-bold text-[#0a1f4e] text-lg mb-2">{p.title}</h3>
                 <p className="text-[#64748b] text-sm leading-relaxed mb-4">{p.desc}</p>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                <div className="flex flex-wrap gap-1.5 mb-5">
                   {p.tags.map(t => (
                     <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-[#f0fdf4] text-[#166534] font-medium border border-[#bbf7d0]">
                       {t}
@@ -86,7 +85,6 @@ export default function FeaturedProjectsSection() {
                   ))}
                 </div>
 
-                {/* Links */}
                 <div className="flex items-center gap-5 text-sm font-semibold">
                   <a href={p.live}
                     className="inline-flex items-center gap-1.5 text-[#00c97a] hover:underline">
