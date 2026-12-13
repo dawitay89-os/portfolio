@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const PROJECTS = [
   {
-    id: 1, title: "Qalnet Dashboard", slug: "qalnet-dashboard", year: "2026", status: "Completed", statusColor: "#00c97a", category: "Web Applications",
+    id: 1, title: "Qalnet Dashboard", slug: "qalnet-dashboard", thumb: "/images/projects/qalnet-dashboard-thumb.png", year: "2026", status: "Completed", statusColor: "#00c97a", category: "Web Applications",
     desc: "Comprehensive admin dashboard with real-time analytics, authentication and role management.",
     longDesc: "Built with Next.js 14, NestJS and PostgreSQL. Features JWT auth, real-time charts, user management, audit logs and responsive design.",
     tags: ["Next.js", "NestJS", "PostgreSQL", "Tailwind", "Prisma"], github: "https://github.com/dawitay89-os/portfolio", live: "#"
@@ -79,7 +79,7 @@ export default function ProjectsSection() {
                 <div className="flex items-center gap-4 p-5">
                   {/* Thumbnail */}
                   <div className="relative w-20 h-16 rounded-xl overflow-hidden flex-shrink-0 hidden sm:block">
-                    <Image src={`/images/projects/${p.slug}-thumb.svg`} alt={p.title} fill className="object-cover" />
+                    <Image src={p.thumb ?? `/images/projects/${p.slug}-thumb.svg`} alt={p.title} fill className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
