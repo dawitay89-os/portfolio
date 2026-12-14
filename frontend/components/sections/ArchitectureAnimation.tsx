@@ -163,8 +163,12 @@ export default function ArchitectureAnimation() {
     if (!ctx) return;
 
     const resize = () => {
-      canvas.width = container.clientWidth;
-      canvas.height = container.clientHeight;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        canvas.width = w;
+        canvas.height = h;
+      }
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -272,6 +276,7 @@ export default function ArchitectureAnimation() {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const W = canvas.width, H = canvas.height;
+      if (!W || !H) { rafRef.current = requestAnimationFrame(draw); return; }
       const t_sec = now / 1000;
       const hovId = hoveredRef.current;
 
@@ -541,7 +546,7 @@ export default function ArchitectureAnimation() {
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full"
-        style={{ mixBlendMode: "screen" }}
+        style={{ mixBlendMode: "screen", pointerEvents: "none" }}
       />
 
       {/* React tooltip — rendered outside canvas for crisp text */}
