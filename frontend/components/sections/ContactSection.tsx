@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import ArchitectureAnimation from "@/components/sections/ArchitectureAnimation";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -74,12 +75,7 @@ export default function ContactSection() {
               whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
               className="rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/projects/animated.jpg"
-                alt="Full Stack Architecture"
-                className="w-full h-auto block"
-              />
+              <ArchitectureAnimation />
             </motion.div>
 
           </div>
