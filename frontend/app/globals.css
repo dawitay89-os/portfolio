@@ -4,17 +4,47 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
 
+/* ── Light mode (default) ───────────────────────────────────────────────── */
 :root {
-  --navy:    #0a1f4e;
-  --navy-mid:#0d2a6e;
-  --green:   #00c97a;
-  --green-dk:#00a060;
-  --blue:    #1a6cff;
-  --text:    #1e293b;
-  --muted:   #64748b;
-  --border:  #e2e8f0;
+  --navy:       #0a1f4e;
+  --navy-mid:   #0d2a6e;
+  --green:      #00c97a;
+  --green-dk:   #00a060;
+  --blue:       #1a6cff;
+
+  --bg:         #ffffff;
+  --bg-subtle:  #f8fafc;
+  --text:       #1e293b;
+  --text-muted: #64748b;
+  --border:     #e2e8f0;
+  --card:       #ffffff;
+  --card-hover: #f1f5f9;
+
+  --nav-bg:          #eef1fa;
+  --nav-bg-scrolled: rgba(255,255,255,0.95);
+  --nav-text:        #334155;
+  --nav-active-bg:   #0a1f4e;
+  --nav-active-text: #ffffff;
 }
 
+/* ── Dark mode ──────────────────────────────────────────────────────────── */
+.dark {
+  --bg:         #071330;
+  --bg-subtle:  #0a1a3a;
+  --text:       #e2e8f0;
+  --text-muted: #94a3b8;
+  --border:     #1e3a5f;
+  --card:       #0d2050;
+  --card-hover: #0f2560;
+
+  --nav-bg:          #071330;
+  --nav-bg-scrolled: rgba(7,19,48,0.95);
+  --nav-text:        #cbd5e1;
+  --nav-active-bg:   #00c97a;
+  --nav-active-text: #ffffff;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -22,14 +52,17 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   color: var(--text);
-  background: #ffffff;
+  background: var(--bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-track { background: var(--bg-subtle); }
 ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
 ::selection { background: rgba(0,201,122,0.2); }
 
+/* ── Utility classes ────────────────────────────────────────────────────── */
 .glass {
   background: rgba(255,255,255,0.06);
   backdrop-filter: blur(12px);
@@ -47,8 +80,34 @@ body {
 
 .hover-underline { position: relative; }
 .hover-underline::after {
-  content:''; position:absolute; left:0; bottom:-2px;
-  width:0; height:2px; background:var(--green);
-  transition: width .3s ease;
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--green);
+  transition: width 0.3s ease;
 }
-.hover-underline:hover::after { width:100%; }
+.hover-underline:hover::after { width: 100%; }
+
+/* ── Dark mode surface overrides for sections that use hardcoded bg ────── */
+.dark section.bg-white         { background-color: var(--bg) !important; }
+.dark section.bg-\[#f8fafc\]   { background-color: var(--bg-subtle) !important; }
+.dark .text-\[#0a1f4e\]        { color: var(--text) !important; }
+.dark .text-\[#64748b\]        { color: var(--text-muted) !important; }
+.dark .border-gray-100         { border-color: var(--border) !important; }
+.dark .bg-white                { background-color: var(--card) !important; }
+.dark .bg-\[#f8fafc\]          { background-color: var(--bg-subtle) !important; }
+
+/* ── Navbar theme variables ─────────────────────────────────────────────── */
+.nav-wrapper {
+  background-color: var(--nav-bg);
+  transition: background-color 0.3s ease;
+}
+.nav-wrapper.scrolled {
+  background-color: var(--nav-bg-scrolled);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-bottom: 1px solid var(--border);
+}
