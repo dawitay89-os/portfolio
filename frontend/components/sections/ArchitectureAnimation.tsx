@@ -122,8 +122,9 @@ interface Ripple { x: number; y: number; r: number; maxR: number; life: number; 
 function pathPos(pts: Vec2[], t: number, W: number, H: number): [number, number] {
   if (pts.length === 1) return [pts[0][0] * W, pts[0][1] * H];
   const segs = pts.length - 1;
-  const scaled = t * segs;
-  const i = Math.min(Math.floor(scaled), segs - 1);
+  const tc = Math.max(0, Math.min(0.9999, t));
+  const scaled = tc * segs;
+  const i = Math.floor(scaled);
   const u = scaled - i;
   const a = pts[i], b = pts[i + 1];
   return [(a[0] + (b[0] - a[0]) * u) * W, (a[1] + (b[1] - a[1]) * u) * H];
