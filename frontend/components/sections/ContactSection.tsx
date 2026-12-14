@@ -3,12 +3,82 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import ArchitectureAnimation from "@/components/sections/ArchitectureAnimation";
 
+// ── Validation rules ──────────────────────────────────────────────────────────
+// Name: at least 2 words (first + father name minimum), each word 2+ chars
+function validateName(v: string): string {
+  const trimmed = v.trim();
+  if (!trimmed) return "Name is required.";
+  const words = trimmed.split(/\s+/).filter(w => w.length > 0);
+  if (words.length < 2) return "Please enter at least two names (e.g. first name + father name).";
+  if (words.some(w => w.length < 2)) return "Each part of the name must be at least 2 characters.";
+  return "";
+}
+
+// Email: standard RFC-style format
+function validateEmail(v: string): string {
+  if (!v.trim()) return "Email address is required.";
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!re.test(v.trim())) return "Please enter a valid email address (e.g. you@example.com).";
+  return "";
+}
+
+// Subject: at least 5 characters
+function validateSubject(v: string): string {
+  if (!v.trim()) return "Subject is required.";
+  if (v.trim().length < 5) return "Subject must be at least 5 characters.";
+  return "";
+}
+
+// Message: at least 20 characters
+function validateMessage(v: string): string {
+  if (!v.trim()) return "Message is required.";
+  if (v.trim().length < 20) return `Message must be at least 20 characters (${v.trim().length}/20).`;
+  return "";
+}
+
+type FieldErrors = { name: string; email: string; subject: string; message: string };
+const EMPTY_ERRORS: FieldErrors = { name: "", email: "", subject: "", message: "" };
+// ─────────────────────────────────────────────────────────────────────────────
+
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errors, setErrors] = useState<FieldErrors>(EMPTY_ERRORS);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  const validators = {
+    name: validateName,
+    email: validateEmail,
+    subject: validateSubject,
+    message: validateMessage,
+  };
+
+  const handleChange = (field: keyof typeof form, value: string) => {
+    setForm(f => ({ ...f, [field]: value }));
+    // Live-validate only after the field has been touched
+    if (touched[field]) {
+      setErrors(e => ({ ...e, [field]: validators[field](value) }));
+    }
+  };
+
+  const handleBlur = (field: keyof typeof form) => {
+    setTouched(t => ({ ...t, [field]: true }));
+    setErrors(e => ({ ...e, [field]: validators[field](form[field]) }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Validate all fields before submitting
+    const newErrors: FieldErrors = {
+      name: validateName(form.name),
+      email: validateEmail(form.email),
+      subject: validateSubject(form.subject),
+      message: validateMessage(form.message),
+    };
+    setErrors(newErrors);
+    setTouched({ name: true, email: true, subject: true, message: true });
+    if (Object.values(newErrors).some(e => e !== "")) return;
+
     setStatus("sending");
     try {
       const res = await fetch(
@@ -18,6 +88,8 @@ export default function ContactSection() {
       if (!res.ok) throw new Error();
       setStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
+      setErrors(EMPTY_ERRORS);
+      setTouched({});
     } catch {
       setStatus("error");
     }
@@ -109,14 +181,32 @@ export default function ContactSection() {
               <div>
                 <label className="block text-xs font-semibold text-[#334155] mb-1.5">Your Name</label>
                 <input type="text" required placeholder="Dawit Aychluhim"
-                  value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none focus:border-[#00c97a] transition-colors" />
+                  value={form.name}
+                  onChange={e => handleChange("name", e.target.value)}
+                  onBlur={() => handleBlur("name")}
+                  className={`w-full px-4 py-3 rounded-xl bg-white border text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none transition-colors
+                    ${errors.name && touched.name ? "border-red-400 focus:border-red-400" : "border-gray-200 focus:border-[#00c97a]"}`} />
+                {errors.name && touched.name && (
+                  <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+                    <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
+                    {errors.name}
+                  </p>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-semibold text-[#334155] mb-1.5">Email Address</label>
                 <input type="email" required placeholder="you@example.com"
-                  value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none focus:border-[#00c97a] transition-colors" />
+                  value={form.email}
+                  onChange={e => handleChange("email", e.target.value)}
+                  onBlur={() => handleBlur("email")}
+                  className={`w-full px-4 py-3 rounded-xl bg-white border text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none transition-colors
+                    ${errors.email && touched.email ? "border-red-400 focus:border-red-400" : "border-gray-200 focus:border-[#00c97a]"}`} />
+                {errors.email && touched.email && (
+                  <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+                    <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
+                    {errors.email}
+                  </p>
+                )}
               </div>
             </motion.div>
 
@@ -128,8 +218,17 @@ export default function ContactSection() {
             >
               <label className="block text-xs font-semibold text-[#334155] mb-1.5">Subject</label>
               <input type="text" placeholder="Project inquiry, collaboration..."
-                value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none focus:border-[#00c97a] transition-colors" />
+                value={form.subject}
+                onChange={e => handleChange("subject", e.target.value)}
+                onBlur={() => handleBlur("subject")}
+                className={`w-full px-4 py-3 rounded-xl bg-white border text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none transition-colors
+                  ${errors.subject && touched.subject ? "border-red-400 focus:border-red-400" : "border-gray-200 focus:border-[#00c97a]"}`} />
+              {errors.subject && touched.subject && (
+                <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+                  <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
+                  {errors.subject}
+                </p>
+              )}
             </motion.div>
 
             <motion.div
@@ -140,8 +239,22 @@ export default function ContactSection() {
             >
               <label className="block text-xs font-semibold text-[#334155] mb-1.5">Message</label>
               <textarea required rows={5} placeholder="Tell me about your project..."
-                value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none focus:border-[#00c97a] transition-colors resize-none" />
+                value={form.message}
+                onChange={e => handleChange("message", e.target.value)}
+                onBlur={() => handleBlur("message")}
+                className={`w-full px-4 py-3 rounded-xl bg-white border text-[#0a1f4e] placeholder-[#94a3b8] text-sm focus:outline-none transition-colors resize-none
+                  ${errors.message && touched.message ? "border-red-400 focus:border-red-400" : "border-gray-200 focus:border-[#00c97a]"}`} />
+              <div className="flex items-start justify-between mt-1.5">
+                {errors.message && touched.message ? (
+                  <p className="text-xs text-red-500 flex items-center gap-1">
+                    <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
+                    {errors.message}
+                  </p>
+                ) : <span />}
+                <span className={`text-xs ml-auto ${form.message.trim().length >= 20 ? "text-[#00c97a]" : "text-[#94a3b8]"}`}>
+                  {form.message.trim().length}/20
+                </span>
+              </div>
             </motion.div>
 
             {status === "success" && (
