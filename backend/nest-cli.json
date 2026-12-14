@@ -1,1 +1,12 @@
-{"collection":"@nestjs/schematics","sourceRoot":"src","compilerOptions":{"deleteOutDir":true}}
+{
+    "collection": "@nestjs/schematics",
+    "sourceRoot": "src",
+    "compilerOptions": {
+        "deleteOutDir": true,
+        "assets": [],
+        "watchAssets": false
+    },
+    "exclude": [
+        "neon.ts"
+    ]
+}
