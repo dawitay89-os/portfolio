@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [form, setForm]     = useState({ email: "", password: "" });
-  const [error, setError]   = useState("");
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -23,7 +23,11 @@ export default function AdminLoginPage() {
       localStorage.setItem("admin_user", JSON.stringify(data.user));
       router.push("/admin/dashboard");
     } catch (err: any) {
-      setError(err.message);
+      if (err.message === "Failed to fetch" || err.name === "TypeError") {
+        setError("Cannot reach the backend server. Make sure the API is running on port 4000.");
+      } else {
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -82,8 +86,22 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 p-3 rounded-xl bg-[#4f7cff]/5 border border-[#4f7cff]/10 text-xs text-[#8b949e] text-center">
-            Default: admin@portfolio.dev / Admin@123456
+          <div className="mt-6 space-y-3">
+            <div className="p-3 rounded-xl bg-[#4f7cff]/5 border border-[#4f7cff]/10 text-xs text-[#8b949e]">
+              <p className="font-semibold text-[#c9d1d9] mb-1">Default credentials</p>
+              <p>📧 admin@portfolio.dev</p>
+              <p>🔑 Admin@123456</p>
+            </div>
+            <div className="p-3 rounded-xl bg-[#f59e0b]/5 border border-[#f59e0b]/10 text-xs text-[#8b949e]">
+              <p className="font-semibold text-[#f59e0b] mb-1.5">⚠ Backend not running?</p>
+              <p className="mb-1">Run these commands in the <code className="text-white">/backend</code> folder:</p>
+              <div className="space-y-1 font-mono text-[#c9d1d9] bg-[#0d1117] rounded-lg p-2 mt-1">
+                <p>1. Set DATABASE_URL in .env</p>
+                <p>2. npx prisma migrate dev</p>
+                <p>3. npm run prisma:seed</p>
+                <p>4. npm run start:dev</p>
+              </div>
+            </div>
           </div>
         </div>
 
