@@ -4,20 +4,20 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 const NAV = [
-  { href: "/admin/dashboard",    label: "Dashboard",    icon: "⊞" },
-  { href: "/admin/projects",     label: "Projects",     icon: "🗂" },
-  { href: "/admin/skills",       label: "Skills",       icon: "⚡" },
-  { href: "/admin/profile",      label: "Profile",      icon: "👤" },
-  { href: "/admin/messages",     label: "Messages",     icon: "✉" },
-  { href: "/admin/blog",         label: "Blog",         icon: "📝" },
-  { href: "/admin/resume",       label: "Resume / CV",  icon: "📄" },
+  { href: "/admin/dashboard", label: "Dashboard", icon: "⊞" },
+  { href: "/admin/projects", label: "Projects", icon: "🗂" },
+  { href: "/admin/skills", label: "Skills", icon: "⚡" },
+  { href: "/admin/profile", label: "Profile", icon: "👤" },
+  { href: "/admin/messages", label: "Messages", icon: "✉" },
+  { href: "/admin/blog", label: "Blog", icon: "📝" },
+  { href: "/admin/resume", label: "Resume / CV", icon: "📄" },
   { href: "/admin/social-links", label: "Social Links", icon: "🔗" },
-  { href: "/admin/settings",     label: "Settings",     icon: "⚙" },
+  { href: "/admin/settings", label: "Settings", icon: "⚙" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const pathname  = usePathname();
-  const router    = useRouter();
+  const pathname = usePathname();
+  const router = useRouter();
   const [user, setUser] = useState<{ name: string; email: string } | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
@@ -45,8 +45,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className={`${sidebarOpen ? "w-56" : "w-16"} flex-shrink-0 bg-[#161b22] border-r border-white/5 flex flex-col transition-all duration-200`}>
         {/* Logo */}
         <div className="h-16 flex items-center px-4 border-b border-white/5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4f7cff] to-[#8b5cf6] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-            P
+          <div className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 ring-1 ring-white/20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/profile/dawit.png" alt="Dawit" className="w-full h-full object-cover object-top" />
           </div>
           {sidebarOpen && <span className="ml-3 font-bold text-sm gradient-text">Portfolio</span>}
         </div>
@@ -59,11 +60,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-sm font-medium transition-all mb-0.5 ${
-                  active
-                    ? "bg-[#4f7cff]/15 text-[#4f7cff] border border-[#4f7cff]/20"
-                    : "text-[#8b949e] hover:bg-white/5 hover:text-white"
-                }`}
+                className={`flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-sm font-medium transition-all mb-0.5 ${active
+                  ? "bg-[#4f7cff]/15 text-[#4f7cff] border border-[#4f7cff]/20"
+                  : "text-[#8b949e] hover:bg-white/5 hover:text-white"
+                  }`}
               >
                 <span className="text-base flex-shrink-0">{item.icon}</span>
                 {sidebarOpen && <span>{item.label}</span>}
@@ -77,8 +77,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-3 border-t border-white/5">
           {user && sidebarOpen && (
             <div className="flex items-center gap-2 mb-3 px-2">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#4f7cff] to-[#8b5cf6] flex items-center justify-center text-xs font-bold flex-shrink-0">
-                {user.name?.[0] ?? "A"}
+              <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-white/20">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/profile/dawit.png" alt={user.name} className="w-full h-full object-cover object-top" />
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-medium text-white truncate">{user.name}</div>
