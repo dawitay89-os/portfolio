@@ -23,12 +23,12 @@ const EMPTY: FieldErrors = { email: "", password: "" };
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [form,    setForm]    = useState({ email: "", password: "" });
-  const [errors,  setErrors]  = useState<FieldErrors>(EMPTY);
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [errors, setErrors] = useState<FieldErrors>(EMPTY);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [apiErr,  setApiErr]  = useState("");
+  const [apiErr, setApiErr] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPw,  setShowPw]  = useState(false);
+  const [showPw, setShowPw] = useState(false);
 
   const validators = { email: validateEmail, password: validatePassword };
 
@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const newErrors: FieldErrors = {
-      email:    validateEmail(form.email),
+      email: validateEmail(form.email),
       password: validatePassword(form.password),
     };
     setErrors(newErrors);
@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
     setLoading(true);
     setApiErr("");
     try {
-      const res  = await fetch(
+      const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1"}/auth/login`,
         { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) },
       );
@@ -86,8 +86,13 @@ export default function AdminLoginPage() {
 
         {/* Logo + name */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4f7cff] to-[#8b5cf6] flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#4f7cff]/30">
-            <span className="text-white font-black text-2xl">DA</span>
+          <div className="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 shadow-lg shadow-[#4f7cff]/30 ring-2 ring-[#4f7cff]/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/dawit.png"
+              alt="Dawit Aychluhim"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <h1 className="text-2xl font-black text-white">Dawit Aychluhim</h1>
           <p className="text-sm text-[#8b949e] mt-1">Portfolio Admin Dashboard</p>
@@ -117,7 +122,7 @@ export default function AdminLoginPage() {
               {hasFieldError("email") && (
                 <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
                   <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                   </svg>
                   {errors.email}
                 </p>
@@ -150,13 +155,13 @@ export default function AdminLoginPage() {
                 >
                   {showPw ? (
                     <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
-                      <line x1="1" y1="1" x2="23" y2="23"/>
+                      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
                     </svg>
                   ) : (
                     <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
                     </svg>
                   )}
                 </button>
@@ -164,7 +169,7 @@ export default function AdminLoginPage() {
               {hasFieldError("password") && (
                 <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
                   <svg viewBox="0 0 24 24" className="w-3 h-3 flex-shrink-0" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                   </svg>
                   {errors.password}
                 </p>
@@ -186,8 +191,8 @@ export default function AdminLoginPage() {
               {loading ? (
                 <>
                   <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".25"/>
-                    <path d="M21 12a9 9 0 00-9-9"/>
+                    <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".25" />
+                    <path d="M21 12a9 9 0 00-9-9" />
                   </svg>
                   Signing in…
                 </>
